@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>AUREX · Продуктовый кейс</title
+  ><style>
+    @font-face {
+      font-family: Inter;
+      src: url("fonts/inter-latin-wght-normal.woff2");
+      font-weight: 200 800;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url("fonts/inter-cyrillic-wght-normal.woff2");
+      font-weight: 200 800;
+      unicode-range: U+0400-052F, U+20BD;
+    }
+    @font-face {
+      font-family: Manrope;
+      src: url("fonts/manrope-latin-wght-normal.woff2");
+      font-weight: 200 800;
+    }
+    @font-face {
+      font-family: Manrope;
+      src: url("fonts/manrope-cyrillic-wght-normal.woff2");
+      font-weight: 200 800;
+      unicode-range: U+0400-052F, U+20BD;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0d1013;
+      color: #f4f6f7;
+      font:
+        480 1.48vw/1.53 Inter,
+        sans-serif;
+      letter-spacing: -0.02em;
+    }
+    section {
+      padding: 6vw 7vw;
+      position: relative;
+      overflow: hidden;
+    }
+    h1,
+    h2,
+    h3,
+    b,
+    div,
+    p {
+      position: relative;
+    }
+    h1,
+    h2,
+    h3 {
+      font-family: Manrope, sans-serif;
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+      margin: 0;
+    }
+    h1 {
+      font-size: 12vw;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    h2 {
+      font-size: 4.7vw;
+      margin: 1.1vw 0 2vw;
+    }
+    h3 {
+      font-size: 2.1vw;
+      letter-spacing: -0.025em;
+    }
+    p {
+      color: #b4bec5;
+      max-width: 57vw;
+      margin: 0.9em 0 1.8em;
+    }
+    b,
+    .tag {
+      color: #4be4b1;
+      font-weight: 620;
+    }
+    .tag {
+      font-size: 1.07vw;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tag em {
+      font-style: normal;
+      color: #a6b0b7;
+    }
+    .hero {
+      background:
+        radial-gradient(ellipse at 86% 30%, #165847, transparent 58%), #0d1013;
+    }
+    .hero h1 {
+      margin-top: 5vw;
+    }
+    .hero p {
+      font-size: 2vw;
+      line-height: 1.34;
+      color: #d9eae4;
+    }
+    .hero .ribbon {
+      position: absolute;
+      width: 74vw;
+      right: -11vw;
+      top: -4vw;
+    }
+    .hero .tag svg {
+      width: 3.5vw;
+      vertical-align: middle;
+    }
+    .screen {
+      display: block;
+      width: 100%;
+      position: relative;
+      border-radius: 1.35vw;
+      border: 1px solid #ffffff24;
+      box-shadow: 0 3vw 6vw #020a0940;
+    }
+    .light {
+      background: #e2ebe6;
+      color: #12241f;
+    }
+    .light p,
+    .light .tag em {
+      color: #394e46;
+    }
+    .light b,
+    .light .tag {
+      color: #12624d;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8vw;
+    }
+    .grid > * {
+      min-width: 0;
+    }
+    .cell {
+      border-top: 1px solid #82958e;
+      padding-top: 1.5vw;
+      margin: 2vw 0;
+    }
+    .cell p {
+      font-size: 1.35vw;
+      margin: 0.7em 0;
+    }
+    .cell h3 {
+      margin-top: 1vw;
+    }
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 1.6vw;
+      margin-top: 1.5vw;
+    }
+    .flow span {
+      padding: 1.1vw 1.4vw;
+      background: #f8fffb;
+      border-radius: 0.75vw;
+      text-align: center;
+      flex: 1;
+      font-size: 1.25vw;
+      font-weight: 620;
+    }
+    .flow i {
+      color: #136e50;
+      font-style: normal;
+    }
+    .flow span:last-child {
+      background: #153b32;
+      color: #8effd7;
+    }
+    .wire {
+      display: grid;
+      grid-template-columns: 0.7fr 1.84fr 1.15fr;
+      grid-template-rows: 4vw 13vw 14vw;
+      gap: 1vw;
+      padding: 1.5vw;
+      border: 1px solid #7f948a;
+      border-radius: 1.5vw;
+    }
+    .wire > div,
+    .wireMob div {
+      border: 1px solid #7f948a;
+      border-radius: 0.8vw;
+      padding: 1.1vw;
+      font-size: 1.1vw;
+      line-height: 1.4;
+    }
+    .wire > div:first-child {
+      grid-row: span 3;
+      line-height: 2;
+    }
+    .wire > div:nth-child(2) {
+      grid-column: span 2;
+    }
+    .wire svg {
+      width: 100%;
+      height: 72%;
+      display: block;
+    }
+    .sketch {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 4vw;
+      margin-top: 3vw;
+    }
+    .wireMob {
+      display: grid;
+      border: 1px solid #7f948a;
+      border-radius: 2vw;
+      padding: 1vw;
+      gap: 1vw;
+      grid-template-rows: 4vw 11vw 11vw auto;
+    }
+    .wireMob div:nth-child(2),
+    .wire div:nth-child(3) {
+      background: #c9dbd2;
+    }
+    .wire hr {
+      border: 0;
+      border-bottom: 1px solid #8a9e94;
+      margin: 1.5vw 0;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1vw;
+      margin: 3vw 0 4vw;
+    }
+    .swatches span {
+      padding: 5vw 1.3vw 1.4vw;
+      border-radius: 1vw;
+      background: var(--c);
+      border: 1px solid #ffffff33;
+      font-size: 1.15vw;
+      letter-spacing: 0.025em;
+    }
+    .kit {
+      background: #171c21;
+      border: 1px solid #2a3137;
+      padding: 2vw;
+      border-radius: 1.6vw;
+    }
+    .kit small {
+      display: block;
+      margin-bottom: 1.4vw;
+      color: #b1bbc4;
+    }
+    .kit strong {
+      display: block;
+      font: 690 2.45vw Manrope;
+      margin-bottom: 0.6em;
+    }
+    .sample {
+      display: block;
+      padding: 0.8vw 1vw;
+      font-size: 1.28vw;
+      margin: 0.85vw 0;
+      border-radius: 0.75vw;
+      font-weight: 580;
+      border: 1px solid #68757f;
+    }
+    .primary {
+      background: #4be4b1;
+      color: #09241b;
+      border-color: #4be4b1;
+      text-align: center;
+    }
+    .ghost {
+      text-align: center;
+      background: #21282e;
+    }
+    .focus {
+      outline: 0.2vw solid #89f0d7;
+      outline-offset: 0.25vw;
+    }
+    .kit:last-child .sample {
+      background: #0d1013;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3vw;
+      align-items: start;
+    }
+    .split h3 {
+      margin-top: 2vw;
+    }
+    .split p {
+      margin-bottom: 0;
+    }
+    .phone {
+      display: block;
+      width: 100%;
+      border-radius: 2.4vw;
+      border: 0.48vw solid #30393c;
+      box-shadow: 0 2vw 3vw #09231a22;
+    }
+    .phones {
+      gap: 4vw;
+      margin: 4vw 2vw 1vw;
+    }
+    .phones img:nth-child(2) {
+      margin-top: 5vw;
+    }
+    .end {
+      background: linear-gradient(125deg, #0f2521, #11211d 65%, #125442);
+    }
+    .end h2 {
+      margin-bottom: 3vw;
+    }
+    .end .grid {
+      margin-top: 3vw;
+    }
+    .end .cell {
+      margin-bottom: 0;
+    }
+    .end .cell p {
+      color: #d2ded7;
+    }
+    .end .tag:last-child {
+      margin-top: 5vw;
+    }
+    .label {
+      margin-top: 3.3vw;
+      margin-bottom: 1.5vw;
+    }
+    @media (max-width: 720px) {
+      body {
+        font-size: 16px;
+      }
+      section {
+        padding: 32px 5vw;
+      }
+      h2 {
+        font-size: 8vw;
+        margin: 16px 0;
+      }
+      h3 {
+        font-size: 22px;
+      }
+      p,
+      .cell p,
+      .hero p {
+        max-width: none;
+        font-size: 15px;
+      }
+      .tag {
+        font-size: 10px;
+        gap: 8px;
+      }
+      .tag em {
+        text-align: right;
+      }
+      .grid:not(.phones),
+      .split {
+        grid-template-columns: 100%;
+        gap: 16px;
+      }
+      .cell {
+        padding-top: 12px;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 6px;
+      }
+      .flow span {
+        font-size: 13px;
+        padding: 8px;
+      }
+      .flow i:nth-child(4) {
+        display: none;
+      }
+      .flow + .flow {
+        margin-top: 20px;
+      }
+      .kit {
+        padding: 18px;
+      }
+      .kit strong {
+        font-size: 25px;
+      }
+      .sample {
+        font-size: 15px;
+        padding: 9px;
+        margin: 12px 0;
+      }
+      .swatches span {
+        font-size: 2vw;
+      }
+      .wire > div,
+      .wireMob div {
+        font-size: 1.4vw;
+      }
+      .phones {
+        margin: 22px 0;
+        gap: 2vw;
+      }
+      .split h3 {
+        margin-top: 16px;
+      }
+    }
+
+    body {
+      background: #0b3029;
+    }
+    .hero {
+      background: #0b3029
+        linear-gradient(90deg, rgba(6, 36, 29, 0.48), transparent 82%);
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 62vw;
+      background:
+        linear-gradient(to bottom, transparent 58%, #0b3029 100%),
+        linear-gradient(to right, #092f28a6, transparent 75%),
+        url("../public/alpine.webp") center 50% / cover;
+    }
+    .hero .tag,
+    .hero .tag em {
+      color: #fff;
+    }
+    .hero h1 {
+      font-size: 10vw;
+    }
+    .hero p {
+      color: white;
+      text-shadow: 0 2px 6px #032f2b;
+    }
+    .light {
+      background: #fbfbf8;
+    }
+    .light .tag,
+    .light b {
+      color: #086247;
+    }
+    .wire {
+      grid-template-columns: 1.55fr 1fr;
+    }
+    .wire > div:first-child {
+      grid-row: auto;
+      grid-column: span 2;
+      line-height: 1.35;
+      background: #36524b;
+      color: #fff;
+    }
+    .wire > div:nth-child(2) {
+      grid-column: span 1;
+      background: #e4ede7;
+    }
+    .wirebar {
+      height: 0.8vw;
+      margin-top: 1.6vw;
+      background: linear-gradient(
+        90deg,
+        #526b62 0 32%,
+        #8caa9b 32% 64%,
+        #a7bdb2 64% 83%,
+        #738c81 83%
+      );
+    }
+    .kit {
+      border-radius: 1vw;
+      background: #fbfbf8;
+      color: #14231f;
+    }
+    .kit small,
+    .kit p {
+      color: #586a63;
+    }
+    .kit b {
+      color: #086247;
+    }
+    .sample {
+      border-color: #87988d;
+    }
+    .kit:last-child .sample,
+    .sample.ghost {
+      background: #fbfbf8;
+    }
+    .sample.primary {
+      background: #086247;
+      color: #fff;
+    }
+    .sample.focus {
+      outline-color: #14644c;
+    }
+    .kit strong {
+      font-family: Inter, sans-serif;
+      font-weight: 540;
+      letter-spacing: -0.05em;
+    }
+    .tag,
+    b {
+      color: #e1c592;
+    }
+    .end {
+      background: #0b3029;
+    }
+    .screen {
+      border-radius: 0.5vw;
+    }
+    .phone {
+      border-color: #0b3029;
+    }
+  </style>
+  <body>
+    <section class="hero">
+      <div class="tag">
+        <span
+          ><svg viewBox="0 0 42 36" aria-hidden="true">
+            <path
+              fill="#e1c592"
+              d="M1 34 19 2h5L6 34zm9 0L26 6l3 5L16 34zm10 0 11-19 10 19h-6l-4-8-5 8z"
+            />
+          </svg>
+          &nbsp; Финтех / 2026</span
+        ><em>Продуктовый дизайн &nbsp; + &nbsp; Разработка</em>
+      </div>
+      <h1>AUREX</h1>
+      <p>
+        Личные финансы и инвестиции.<br />От общего баланса до отдельной
+        покупки.
+      </p>
+      <img
+        class="screen"
+        src="dashboard.png"
+        alt="Кабинет AUREX. График, управление картой, операции и траты"
+      />
+    </section>
+    <section class="light">
+      <div class="tag">
+        01 &nbsp; / &nbsp; UX Research<em>Гипотезы для проверки</em>
+      </div>
+      <h2>Сколько можно потратить?</h2>
+      <p>
+        У владельца есть 2,85 млн ₽, но часть суммы вложена в активы, а часть
+        отложена на цели. Доступно 1,36 млн ₽. Если показать одну цифру без
+        объяснения, её легко принять за остаток на карте.
+      </p>
+      <div class="grid">
+        <div class="cell">
+          <b>01 / Состав</b>
+          <h3>Разделить суммы</h3>
+          <p>
+            По нажатию на общий баланс открывается его состав. У карт видна
+            только доступная сумма.
+          </p>
+        </div>
+        <div class="cell">
+          <b>02 / Контекст</b>
+          <h3>Сохранить период</h3>
+          <p>
+            Из диаграммы расходов можно открыть составляющие её операции. Даты и
+            категория уже выбраны.
+          </p>
+        </div>
+        <div class="cell">
+          <b>03 / Контроль</b>
+          <h3>Показать результат</h3>
+          <p>
+            Перед заморозкой видны название и последние цифры карты. После неё
+            меняются подпись, цвет и доступное действие.
+          </p>
+        </div>
+      </div>
+      <h3 class="label">Сценарии пользователя</h3>
+      <div class="flow">
+        <span>Обзор</span><i>→</i><span>Состав баланса</span><i>→</i
+        ><span>Общий счёт</span><i>→</i><span>Доступная сумма</span>
+      </div>
+      <div class="flow">
+        <span>Аналитика</span><i>→</i><span>Период</span><i>→</i
+        ><span>Категория</span><i>→</i><span>Список операций</span>
+      </div>
+      <div class="flow">
+        <span>Цели</span><i>→</i><span>Пополнить</span><i>→</i
+        ><span>Проверка суммы</span><i>→</i><span>Прогресс и журнал</span>
+      </div>
+    </section>
+    <section class="light" style="padding-top: 2vw">
+      <div class="tag">
+        02 &nbsp; / &nbsp; Wireframes<em>Широкий экран / Телефон</em>
+      </div>
+      <h2>Что оставить на первом экране</h2>
+      <div class="sketch">
+        <div class="wire">
+          <div>
+            AUREX &nbsp; &nbsp; &nbsp; Обзор · Карты · Операции · Аналитика ·
+            Инвестиции · Цели &nbsp; &nbsp; &nbsp; ₽
+          </div>
+          <div>
+            Общий баланс &nbsp; / &nbsp; Период<svg viewBox="0 0 210 66">
+              <path
+                d="M0 54L30 44L56 52L80 23L119 36L161 10L189 20L210 3"
+                fill="none"
+                stroke="#47645b"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+          <div>
+            Мои карты &nbsp; ‹ &nbsp; ›
+            <hr />
+            •••• &nbsp; 4829
+            <hr />
+            Действия
+          </div>
+          <div>
+            Последние операции
+            <hr />
+            <hr />
+            <hr />
+            <hr />
+          </div>
+          <div>
+            Расходы
+            <div class="wirebar"></div>
+            <hr />
+            <hr />
+          </div>
+        </div>
+        <div class="wireMob">
+          <div>☰ &nbsp; AUREX &nbsp;&nbsp;&nbsp; ₽</div>
+          <div>Баланс<br />Период и график</div>
+          <div>Карты &nbsp; ‹ &nbsp; ›<br />Действия</div>
+          <div>Операции ↓</div>
+        </div>
+      </div>
+      <p>
+        На телефоне график и карты идут друг за другом. В истории даты и время
+        доступны в деталях операции. Суммы остаются видны в списке.
+      </p>
+    </section>
+    <section>
+      <div class="tag">
+        03 &nbsp; / &nbsp; UI Kit<em>Компоненты / Состояния</em>
+      </div>
+      <h2>Иерархия через контраст</h2>
+      <p>
+        На светлом фоне легко сравнивать строки выписки. Зелёный выделяет
+        действия и положительную динамику. Золотая линия в верхнем меню отмечает
+        открытый раздел.
+      </p>
+      <div class="swatches">
+        <span style="--c: #0b3029; color: white">#0B3029</span
+        ><span style="--c: #086247; color: white">#086247</span
+        ><span style="--c: #e1c592; color: #14231f">#E1C592</span
+        ><span style="--c: #586a63; color: white">#586A63</span
+        ><span style="--c: #fbfbf8; color: #14231f">#FBFBF8</span>
+      </div>
+      <div class="grid">
+        <div class="kit">
+          <small>Manrope / Inter</small><strong>2 846 290,75 ₽</strong>Общий
+          баланс
+          <p><b>↗ +5,71%</b><br />за 30 дней</p>
+        </div>
+        <div class="kit">
+          <small>Действия</small><span class="sample primary">Сохранить</span
+          ><span class="sample ghost focus">Управление</span
+          ><span class="sample ghost" style="opacity: 0.52"
+            >Только просмотр</span
+          >
+        </div>
+        <div class="kit">
+          <small>Поле суммы · RUB</small><span class="sample">12 500,00</span
+          ><span class="sample" style="border-color: #9b3327">0,00</span
+          ><span style="color: #9b3327; font-size: max(12px, 1.15vw)"
+            >Укажите положительную сумму.</span
+          >
+        </div>
+      </div>
+      <h3 class="label">Система размеров</h3>
+      <p>
+        В обзоре тонкие линии разделяют баланс, карты, выписку и расходы. Высота
+        основных кнопок от 44 px. Обводка фокуса 3 px.
+      </p>
+    </section>
+    <section style="background: #172a27">
+      <div class="tag">
+        04 &nbsp; / &nbsp; Аналитика<em>Сценарий / Расходы</em>
+      </div>
+      <h2>От доли к сумме</h2>
+      <p>
+        Покупки и продукты занимают по 32% после округления. Соседние строки
+        показывают точные суммы. Разница между категориями составляет 97,91 ₽.
+      </p>
+      <img
+        class="screen"
+        src="analytics.png"
+        alt="Расходы за месяц и точные суммы по категориям"
+      />
+    </section>
+    <section class="light">
+      <div class="tag">05 &nbsp; / &nbsp; Мобильная версия<em>390 px</em></div>
+      <h2>Три задачи на ходу</h2>
+      <p>
+        Сверить динамику баланса, приостановить покупки по карте или пополнить
+        цель. Везде доступны поиск и переключение валюты.
+      </p>
+      <div class="grid phones">
+        <img class="phone" src="phone-dashboard.png" alt="Обзор" /><img
+          class="phone"
+          src="phone-cards.png"
+          alt="Карты"
+        /><img class="phone" src="phone-goals.png" alt="Цели" />
+      </div>
+    </section>
+    <section>
+      <div class="tag">
+        06 &nbsp; / &nbsp; Капитал<em>Сценарий / Инвестиции</em>
+      </div>
+      <h2>Как меняется портфель</h2>
+      <p>
+        График показывает изменение стоимости за период. Результат с момента
+        покупки вынесен отдельно. Все инструменты и котировки вымышлены.
+      </p>
+      <img
+        class="screen"
+        src="portfolio.png"
+        alt="Структура портфеля, доходность и список активов"
+      />
+    </section>
+    <section class="light">
+      <div class="tag">07 &nbsp; / &nbsp; Детали<em>Операции и доступ</em></div>
+      <h2>Данные под контролем</h2>
+      <div class="split">
+        <div>
+          <img class="screen" src="transactions.png" alt="История транзакций" />
+          <h3>История</h3>
+          <p>
+            Поиск по названию или идентификатору, фильтры по карточке и дате. В
+            CSV попадает вся выборка.
+          </p>
+        </div>
+        <div>
+          <img class="screen" src="security.png" alt="Безопасность профиля" />
+          <h3>Приватность</h3>
+          <p>
+            Суммы можно скрыть. Для профиля с паролем доступны повторный вход и
+            завершение других сеансов.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="end">
+      <div class="tag">
+        08 &nbsp; / &nbsp; Реализация<em>Локальный прототип</em>
+      </div>
+      <h2>От макета до рабочей версии</h2>
+      <div class="grid">
+        <div class="cell">
+          <b>01</b>
+          <h3>Интерфейс</h3>
+          <p>
+            Next.js, React и TypeScript. Zustand хранит состояние интерфейса,
+            Framer Motion отвечает за переходы.
+          </p>
+        </div>
+        <div class="cell">
+          <b>02</b>
+          <h3>Данные</h3>
+          <p>
+            PostgreSQL в локальном режиме PGlite. Сервер проверяет роль,
+            параметры и версию перед сохранением.
+          </p>
+        </div>
+        <div class="cell">
+          <b>03</b>
+          <h3>Проверка</h3>
+          <p>
+            Playwright воспроизводит действия владельца и наблюдателя. axe
+            проверяет доступность выбранных состояний.
+          </p>
+        </div>
+      </div>
+      <div class="tag">
+        <span>AUREX &nbsp; / &nbsp; 2026</span
+        ><em>Демонстрационные данные · Без реальных платежей</em>
+      </div>
+    </section>
+  </body>
+</html>
